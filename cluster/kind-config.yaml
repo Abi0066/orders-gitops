@@ -2,6 +2,8 @@
 # Ports 8080/8443 are mapped to the ingress-nginx controller's hostPorts (80/443)
 # so the app is reachable from the host without any privileged port binding --
 # which is what makes this work on a rootless podman setup.
+# They listen on 127.0.0.1 only: without listenAddress, kind binds 0.0.0.0 and the
+# demo app is reachable from the whole local network.
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 name: orders-demo
@@ -16,7 +18,9 @@ nodes:
     extraPortMappings:
       - containerPort: 80
         hostPort: 8080
+        listenAddress: "127.0.0.1"
         protocol: TCP
       - containerPort: 443
         hostPort: 8443
+        listenAddress: "127.0.0.1"
         protocol: TCP
